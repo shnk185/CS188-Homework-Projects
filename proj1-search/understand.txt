@@ -1,0 +1,65 @@
+pacman.py
+main file that runs pacman games
+describes full state of game
+
+GameState
+  getLegalActions gets legal actions for agent specified
+  getLegalPacmanActions gets legal actions for pacman
+  getPacmanState gets agentState object from game.py which can be used to find
+                 current position and direction vector
+  getPacmanPosition gets current position of pacman
+  getCapsules gets position of remaining capsules
+  getWalls check if there is wall at x,y return 2d list of booleans
+
+
+game.py
+logic of how game runs
+
+Agent
+  getAction not defined
+
+Directions
+  defines directions and also translates them according to command
+
+Configuration
+  has x,y coordinates of pacman and stores it's direction vector
+  getPosition returns position
+  getDirection returns direction
+  generateSuccessor creates next state, low level does not see collisions
+
+AgentState
+  State of agent: configuration, speed, scared etc
+  getPosition gets position
+  getDirection gets direction
+
+Grid
+  2d grid of pacman world
+  asList returns as a list pacman grid
+  packBits returns as bits pacman grid
+
+
+util.py
+
+Stack
+  Container with LIFO queing policy
+  push push item to stack
+  pop pop item from stack
+  isEmpty true if stack empty
+
+Queue
+  Container with FIFO queing policy
+  same as stack
+
+PriorityQueue
+  Elements are arranged in order of priority (more is more important)
+  push(item,priority) add element to priority queue. count is increased
+  pop pop element off
+  isEmpty true if priority queue empty
+  update(item,priority) if already with lower, insert, else ignore if not present add
+
+PriorityQueueWithFunction
+  Instead of taking priority, uses a priority function
+  it is a superclass of PriorityQueue
+
+function manhattan distance
+  returns manhattan distance
